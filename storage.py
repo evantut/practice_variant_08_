@@ -1,7 +1,7 @@
 """Операції з довідником, читання й запис квитанцій."""
 import sqlite3
 
-from models import Material, Payout, Receipt, RuleError, State, Supplier, clean_name
+from models import Material, Payout, Receipt, RuleError, State, Supplier, clean_name, search_key
 
 
 class Catalog:
@@ -11,7 +11,7 @@ class Catalog:
     def find(self, text: str = "") -> list[Material]:
         rows = self.db.execute(
             "SELECT id, name, rate FROM materials WHERE instr(name_key, ?) ORDER BY name_key",
-            (text.strip().casefold(),))
+            (search_key(text),))
         return [Material(*row) for row in rows]
 
     def get(self, number: int) -> Material:
@@ -22,7 +22,7 @@ class Catalog:
 
     def save(self, name: str, rate: int, number: int | None = None) -> Material:
         item = Material(number or 0, clean_name(name), rate)
-        fields = (item.name, item.name.casefold(), item.rate)
+        fields = (item.name, search_key(item.name), item.rate)
         try:
             if number is None:
                 cursor = self.db.execute(

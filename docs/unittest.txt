@@ -1,0 +1,38 @@
+test_bad_input_and_exit (test_console.ConsoleTests.test_bad_input_and_exit) ... ok
+test_corrupted_file_message (test_console.ConsoleTests.test_corrupted_file_message) ... ok
+test_restart_after_payment (test_console.ConsoleTests.test_restart_after_payment) ... ok
+test_two_connections_cannot_pay_twice (test_console.ConsoleTests.test_two_connections_cannot_pay_twice) ... ok
+test_all_state_pairs (test_models.ModelTests.test_all_state_pairs) ... ok
+test_bad_rate (test_models.ModelTests.test_bad_rate) ... ok
+test_bad_weighing (test_models.ModelTests.test_bad_weighing) ... ok
+test_date_validation (test_models.ModelTests.test_date_validation) ... ok
+test_exact_input (test_models.ModelTests.test_exact_input) ... ok
+test_formatting (test_models.ModelTests.test_formatting) ... ok
+test_half_cent_up (test_models.ModelTests.test_half_cent_up) ... ok
+test_limits (test_models.ModelTests.test_limits) ... ok
+test_malformed_numbers (test_models.ModelTests.test_malformed_numbers) ... ok
+test_supplier_codes (test_models.ModelTests.test_supplier_codes) ... ok
+test_tare_and_amount (test_models.ModelTests.test_tare_and_amount) ... ok
+test_zero_result_rejected (test_models.ModelTests.test_zero_result_rejected) ... ok
+test_atomic_payment_after_database_error (test_services.StationTests.test_atomic_payment_after_database_error) ... ok
+test_catalog_crud (test_services.StationTests.test_catalog_crud) ... ok
+test_dates_are_inclusive (test_services.StationTests.test_dates_are_inclusive) ... ok
+test_duplicate_and_invalid_names (test_services.StationTests.test_duplicate_and_invalid_names) ... ok
+test_failed_weighing_rolled_back (test_services.StationTests.test_failed_weighing_rolled_back) ... ok
+test_journal_filters_and_sorting (test_services.StationTests.test_journal_filters_and_sorting) ... ok
+test_literal_search (test_services.StationTests.test_literal_search) ... ok
+test_missing_foreign_key (test_services.StationTests.test_missing_foreign_key) ... ok
+test_old_rate_and_label_preserved (test_services.StationTests.test_old_rate_and_label_preserved) ... ok
+test_pay_once (test_services.StationTests.test_pay_once) ... ok
+test_receipt_crud (test_services.StationTests.test_receipt_crud) ... ok
+test_referenced_material_is_protected (test_services.StationTests.test_referenced_material_is_protected) ... ok
+test_same_supplier (test_services.StationTests.test_same_supplier) ... ok
+test_summary_exclusions (test_services.StationTests.test_summary_exclusions) ... ok
+test_terminal_states (test_services.StationTests.test_terminal_states) ... ok
+test_unavailable_records (test_services.StationTests.test_unavailable_records) ... ok
+test_unicode_search (test_services.StationTests.test_unicode_search) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.457s
+
+OK

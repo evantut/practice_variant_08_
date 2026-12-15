@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from datetime import date
 import sqlite3
 
-from models import RuleError, State, Receipt, calculate
+from models import RuleError, State, Receipt, calculate, search_key
 from storage import Ledger
 
 
@@ -51,7 +51,7 @@ class Reports:
                 end: str = "", order: str = "number") -> list[Receipt]:
         if order not in self.ORDERS:
             raise RuleError("Оберіть сортування за номером, нетто або сумою.")
-        query = text.strip().casefold()
+        query = search_key(text)
         code = state.name if state else None
         # До тексту SQL додається лише готовий фрагмент із закритого словника.
         sql = Ledger.SELECT + """

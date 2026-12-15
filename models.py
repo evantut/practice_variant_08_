@@ -31,6 +31,11 @@ def now() -> str:
     return datetime.now().isoformat(sep=" ", timespec="seconds")
 
 
+def search_key(text: str) -> str:
+    """Узгодити складений і розкладений записи літер, регістр та пробіли."""
+    return normalize("NFC", " ".join(text.split())).casefold()
+
+
 def clean_name(name: str) -> str:
     result = normalize("NFC", " ".join(name.split()))
     if not (1 <= len(result) <= 40 and result.isprintable()):
