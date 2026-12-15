@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.db
+*.db-*
+*.sqlite*
+*.docx
+*.pdf
+.venv/
+.idea/
+.vscode/
+!data/example.db
