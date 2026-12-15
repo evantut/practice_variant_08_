@@ -1,0 +1,60 @@
+@startuml
+skinparam dpi 175
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam defaultFontColor #172E3A
+skinparam ArrowColor #345765
+skinparam ArrowFontColor #173E4A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam BackgroundColor white
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F5FAFA
+skinparam ClassHeaderBackgroundColor #CDE9E3
+skinparam ClassBorderColor #216561
+skinparam UsecaseBackgroundColor #ECF7F2
+skinparam UsecaseBorderColor #216561
+skinparam StateBackgroundColor #E1F2EC
+skinparam StateBorderColor #216561
+skinparam ParticipantBackgroundColor #DEF0EA
+skinparam ParticipantBorderColor #216561
+skinparam ActorBackgroundColor #ECF7F2
+skinparam ActorBorderColor #216561
+skinparam sequenceMessageAlign center
+hide circle
+entity materials {
+  * id : INTEGER <<PK>>
+  --
+  * name : TEXT
+  * name_key : TEXT <<UQ>>
+  * rate : INTEGER
+}
+entity suppliers {
+  * id : INTEGER <<PK>>
+  --
+  * code : TEXT <<UQ>>
+}
+entity receipts {
+  * id : INTEGER <<PK>>
+  --
+  * supplier_id : INTEGER <<FK>>
+  * material_id : INTEGER <<FK>>
+  * label : TEXT
+  * rate : INTEGER
+  * gross : INTEGER
+  * tare : INTEGER
+  * created : TEXT
+  * state : TEXT
+}
+entity payouts {
+  * receipt_id : INTEGER <<PK, FK>>
+  --
+  * amount : INTEGER
+  * paid_at : TEXT
+}
+materials ||--o{ receipts
+suppliers ||--o{ receipts
+receipts ||--o| payouts
+materials -[hidden]right- suppliers
+@enduml

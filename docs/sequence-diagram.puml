@@ -1,0 +1,58 @@
+@startuml
+skinparam dpi 175
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam defaultFontColor #172E3A
+skinparam ArrowColor #345765
+skinparam ArrowFontColor #173E4A
+skinparam ArrowFontSize 14
+skinparam roundcorner 10
+skinparam BackgroundColor white
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor #F5FAFA
+skinparam ClassHeaderBackgroundColor #CDE9E3
+skinparam ClassBorderColor #216561
+skinparam UsecaseBackgroundColor #ECF7F2
+skinparam UsecaseBorderColor #216561
+skinparam StateBackgroundColor #E1F2EC
+skinparam StateBorderColor #216561
+skinparam ParticipantBackgroundColor #DEF0EA
+skinparam ParticipantBorderColor #216561
+skinparam ActorBackgroundColor #ECF7F2
+skinparam ActorBorderColor #216561
+skinparam sequenceMessageAlign center
+hide footbox
+actor "Касир" as C
+participant "Меню" as M
+participant "Station" as S
+participant "Receipt" as R
+participant "Payout" as P
+database "SQLite" as D
+C -> M : Вказати номер
+M -> S : get(id)
+S -> D : SELECT
+D --> S : Квитанція
+S --> M : Дані та сума
+M --> C : Показати суму
+C -> M : Підтвердити видачу
+M -> S : pay(id)
+S -> D : BEGIN IMMEDIATE
+S -> D : SELECT
+D --> S : Поточний запис
+S -> R : check_move(PAID)
+alt Прийнято
+  S -> P : from_receipt()
+  P --> S : Сума і час
+  S -> D : INSERT payouts
+  S -> D : UPDATE receipts
+  S -> D : COMMIT
+  S --> M : Виплата
+  M --> C : Видано кошти
+else Перехід заборонено
+  R --> S : Помилка
+  S -> D : ROLLBACK
+  S --> M : Причина відмови
+  M --> C : Операцію відхилено
+end
+@enduml
