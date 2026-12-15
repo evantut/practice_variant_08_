@@ -49,8 +49,12 @@ class Material:
             raise RuleError("Ціна за кг має бути від 0,01 до 100 000,00 грн.")
 
     def quote(self, grams: int) -> int:
-        # Додаємо половину знаменника, щоб 0,5 коп. округлити вгору.
-        return (grams * self.rate + 500) // 1000
+        return calculate(grams, self.rate)
+
+
+def calculate(grams: int, rate: int) -> int:
+    """Спільна формула для квитанції та SQL. Пів копійки округлюємо вгору."""
+    return (grams * rate + 500) // 1000
 
 
 @dataclass(frozen=True)

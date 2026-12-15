@@ -4,6 +4,7 @@ from dataclasses import replace
 from database import open_db, writing
 from models import Payout, Receipt, State, now
 from storage import Catalog, Ledger
+from reports import Reports
 
 
 class Station:
@@ -11,6 +12,7 @@ class Station:
         self.db = open_db(path)
         self.catalog = Catalog(self.db)
         self._ledger = Ledger(self.db)
+        self.reports = Reports(self.db)
 
     def close(self) -> None:
         self.db.close()
